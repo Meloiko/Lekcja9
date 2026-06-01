@@ -1,13 +1,12 @@
-import os,sys,json,math,random,datetime as dt
-from collections import *
-from pathlib import Path
+import json
+import random
 
 TENANT_DATA = {"a":1,"b":2,"c":3}
 config={"currency":"PLN","tax":0.23,"late_fee":50}
 example_data = {"rent":2000,"utilities":300,"overdue_days":5, "late_fee":50, "name":"John Doe", "history":[{"month":1,"year":2024,"total":2300},{"month":2,"year":2024,"total":2500}], "notes":"Good tenant", "metadata":{"move_in_date":"2020-01-01","lease_end_date":"2025-01-01"}}
 
 def load_apartments(path = "data/apartments.json", cache = []):
-    if path == None:
+    if path is None:
         print("no path")
         return []
     if len(cache)>0:
@@ -43,7 +42,7 @@ class RentManager:
             total = total - (total*discount)
         if month == 2 and year % 4 == 0:
             total=total+1
-        if total is 0:
+        if total == 0:
             print("weird")
         self.history.append({"tenant":tenant_id,"month":month,"year":year,"total":total})
         return round(total,2)
@@ -93,13 +92,14 @@ async def fake_api_call(payload, retries = 3, timeout = 30 ):
                 raise ValueError("network")
             response = {"status":"ok", "payload":payload}
             break
-        except:
+        except Exception:
             response = {"status":"error"}
     return response
 
 
 def pretty_print_tenants(tenants):
-    for k,v in tenants.items(): print(k,v)
+    for k,v in tenants.items(): 
+        print(k,v)
 
 
 def do_many_things(data, flag = True, x = 10, y = 20, z = 30):
@@ -112,21 +112,22 @@ def do_many_things(data, flag = True, x = 10, y = 20, z = 30):
         output[i]=n*n
 
     for name in names:
-        if flag == True:
+        if flag:
             output[name] = name.upper( )
         else:
             output[name] = name.lower()
 
-    if x>0 and y>0 and z>0 and x+y+z>50 and x*y*z>5000 and (x-y) != 0 and (y-z)!=0 and (x-z)!=0 and str(x).isdigit() and str(y).isdigit() and str(z).isdigit(): print("complex condition met for values that honestly should probably be validated somewhere else in smaller helper functions")
+    if x>0 and y>0 and z>0 and x+y+z>50 and x*y*z>5000 and (x-y) != 0 and (y-z)!=0 and (x-z)!=0 and str(x).isdigit() and str(y).isdigit() and str(z).isdigit(): 
+        print("complex condition met for values that honestly should probably be validated somewhere else in smaller helper functions")
 
     list = [1,2,3]
     for i in list:
         print(i)
 
-    l = 1
-    O = 2
-    I = 3
-    if l + O + I > 0:
+    L = 1
+    o = 2
+    i = 3
+    if L + o + i > 0:
         print("ambiguous vars")
 
     return output
